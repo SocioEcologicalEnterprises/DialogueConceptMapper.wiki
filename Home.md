@@ -20,5 +20,9 @@ They were written by [Dave Gerrard](https://github.com/ShakeyDave) on 5th Decemb
 
 The pseudocode below was written by Philipp while he built the following [Gephi](https://gephi.org/) graph using data derived from dialogue maps of meetings with Derby City Council's Local Area Coordination team. This was the graph he produced.
 
+![Graph of concepts extracted from dialogue](https://github.com/SocioEcologicalEnterprises/DialogueConceptMapper/blob/Dev/WikiImages/ConceptInGephi.gif)
+
+The graph shows the main concepts extracted from two meetings' worth of dialogue. The key aspect is that the more repeated concepts are central (which will happen naturally to all key concepts), and connected with thicker edges. (We would also like them to have larger nodes and bigger labels - which ought to be easy enough to do...)
+
 1. Open workspace with all concept nodes.
 2. Start at first statement. 
