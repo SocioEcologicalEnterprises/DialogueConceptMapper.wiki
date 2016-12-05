@@ -16,6 +16,4 @@ They were written by [Dave Gerrard](https://github.com/ShakeyDave) on 5th Decemb
 5. **Move the whole thing to a web interface:** Instead of using Gephi on a desktop, allow real-time analysis across multiple users by using something based upon [Sigma.js](http://sigmajs.org/). In the first instance, this could be achieved by uploading exports of Compendium XML into a shared database, but for even more seamless integration...
 6. **Integrate Compendium into the web app:** ... so all the users have to do is run their meetings online from the word go. (Note: our current customers might struggle in some instances as a web connection can't be guaranteed in all locations - so getting here via the upload model described above would allow both options).
 
-5. **Move the system to a web interface:** If 
-
 ## PseudoCode for core V0.2 logic
