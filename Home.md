@@ -22,7 +22,18 @@ The pseudocode below was written by Philipp while he built the following [Gephi]
 
 ![Graph of concepts extracted from dialogue](https://github.com/SocioEcologicalEnterprises/DialogueConceptMapper/blob/Dev/WikiImages/ConceptInGephi.gif)
 
-The graph shows the main concepts extracted from two meetings' worth of dialogue. The key aspect is that the more repeated concepts are central (which will happen naturally to all key concepts), and connected with thicker edges. (We would also like them to have larger nodes and bigger labels - which ought to be easy enough to do...)
+The graph shows the main concepts extracted from two meetings' worth of dialogue. The key aspect is that the more repeated concepts are central (which will happen naturally to all key concepts), and connected with thicker edges. (We would also like them to have larger nodes and bigger labels - which ought to be easy enough to do... There's a few glitches in the above which seem to be courtesy of Gephi's renderer...)
+
+Implementing the following pseudocode ought to bring us nearer to where we want to be. It's written as a 'breadth-first' tree traversal, but depth-first might be more performant - I'd need to hit the books to remind myself!
 
 1. Open workspace with all concept nodes.
 2. Start at first statement. 
+3. Create edges for all nodes included there (each concept having an edge connecting it to each other concept). These all are undirected and have as an edge kind ‘concepts’ (I started doing this to illustrate but then dropped it because it slowed things down). In detail, I took the first one, connected it to all the following (within that statement), then I took the second and connected it to all the following, etc.
+4. Then I went down to the next layer of the arm I had chosen and repeated step 3 for that statement (whenever an edge was not already existent; if it was existent I would increase the weight of that edge by value 1. (Well, actually, I noticed that #opening_up and #open_up are not concepts in the map. Could this be because of the brackets? So, I created those nodes first.)
+5. I then connected all the concepts in that statement to all the concepts in the previous statement (if they were not existent already… see above) (still undirected).
+6. And on it went taking layer by layer until I got to the map icon within the map icon. There people_skills was meant to be connected to people_skills (which I did not do, since this is captured by occurrence of a concept that in the visualization will be represented by size of circle). 
+7. I finished steps 4 and 5 for that map and then went over to the map that was linked within that branch I was doing. I connected the initial question in that map to the title of the map item in the previous map as in step 5 (considering what is said in step 6); after having done step 3.
+8. I then continued with 2,4,5 until I finished that map (and thus, the entire branch I had started off with.
+
+Perhaps the biggest issue in the above is buried in point 6 - that Compendium allows 'dialogue maps within dialogue maps' - meaning all the nodes in one map are the children of previous maps. Also, [Compendium's output XML](https://github.com/SocioEcologicalEnterprises/DialogueConceptMapper/blob/Dev/DialogueConceptExtractor/ImportFromCompendiumTests/TestXML/LACMeeting1Filtered.xml) doesn't make it particularly easy for a human being to read / find / work with this...  
+
